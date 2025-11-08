@@ -1,0 +1,22 @@
+int LAMP = 3;
+int dim_val=0;
+void setup()
+{
+  pinMode(LAMP, OUTPUT);
+  pinMode(A0, INPUT);
+  attachInterrupt(digitalPinToInterrupt(2), zero_cross, FALLING);
+}
+void zero_cross()
+{
+  int dimming_time = (10*dim_val);
+  delayMicroseconds(dimming_time);  
+  digitalWrite(LAMP, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(LAMP, LOW);
+}
+void loop() 
+{
+    int data=analogRead(A0);
+    int data1 = map(data, 0, 1023,75,999); 
+    dim_val=data1;
+}
